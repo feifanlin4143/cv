@@ -124,6 +124,7 @@
   /* work */
   .stage{
     border:1px solid var(--line);background:#000;position:relative;overflow:hidden;z-index:1;
+    display:block;color:inherit;text-decoration:none;
   }
   .stage-screen{
     aspect-ratio:16/7;position:relative;display:flex;align-items:center;justify-content:center;
@@ -156,6 +157,24 @@
     transition:background .25s,color .25s,transform .25s;
   }
   .stage-btn:hover{background:#fff;color:#000;transform:translateY(-2px)}
+
+  /* process */
+  .process{margin-top:56px;position:relative;z-index:1}
+  .plabel{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:0}
+  .plabel b{font-size:15px;font-weight:600;letter-spacing:-.02em}
+  .plabel span{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:none}
+  .pc{background:#000;padding:22px 20px;min-height:214px;display:flex;flex-direction:column}
+  .pc .pk{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;margin-bottom:14px}
+  .pc .pt{font-size:16px;font-weight:600;letter-spacing:-.02em;margin-bottom:9px;line-height:1.2}
+  .pc p{font-size:12px;line-height:1.72;color:var(--mute)}
+  .pc .kv{font-family:var(--mono);font-size:11px;line-height:1.9;color:var(--mute)}
+  .pc .kv b{color:var(--fg);font-weight:500}
+  .sketch{margin-top:auto;width:100%;height:78px;border:1px solid var(--line);background:#050505}
+  .summary{margin-top:40px;border:1px solid var(--line);padding:26px 28px;position:relative;z-index:1}
+  .summary .sk{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:16px}
+  .summary p{font-size:14px;line-height:1.95;color:#c7c7cb;letter-spacing:.01em}
+  .summary p b{color:#fff;font-weight:500}
 
   /* chips */
   .chips{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);z-index:1;position:relative}
@@ -206,6 +225,8 @@
     .row .rarrow{display:none}
     .stage-info{grid-template-columns:1fr;padding:22px}
     .stage-btn{justify-self:start}
+    .pgrid{grid-template-columns:1fr 1fr}
+    .pc{min-height:180px}
     .chips{grid-template-columns:1fr}
     .chip b{font-size:16px}
     .foot{flex-direction:column;gap:8px;align-items:flex-start}
@@ -351,6 +372,54 @@
           <span class="stage-btn">Play ↗</span>
         </div>
       </a>
+
+      <div class="process rise d2">
+        <div class="plabel"><b>设计过程</b><span>Insight · Sketch · Logic · Parameters</span></div>
+        <div class="pgrid">
+          <div class="pc">
+            <div class="pk">01 / 用户洞察</div>
+            <div class="pt">靠声音辨位</div>
+            <p>测试发现戴耳机的玩家能提前判断「它」的方位，外放用户常错过提示——于是把空间音频从氛围做成核心机制，并在标题页提示戴耳机。</p>
+          </div>
+          <div class="pc">
+            <div class="pk">02 / 交互草图</div>
+            <div class="pt">听见 → 躲藏</div>
+            <svg class="sketch" viewBox="0 0 260 78" preserveAspectRatio="xMidYMid meet" aria-label="交互流程草图">
+              <g fill="none" stroke="#777" stroke-width="1">
+                <rect x="4" y="20" width="52" height="30"/><rect x="76" y="20" width="52" height="30"/>
+                <rect x="148" y="20" width="52" height="30"/><rect x="212" y="20" width="44" height="30"/>
+                <path d="M56 35 L76 35 M128 35 L148 35 M200 35 L212 35"/>
+                <path d="M30 20 L30 8 L102 8 L102 20 M174 50 L174 66 L234 66 L234 50"/>
+              </g>
+              <g fill="#aaa" font-family="monospace" font-size="9" text-anchor="middle">
+                <text x="30" y="38">移动</text><text x="102" y="38">发声</text>
+                <text x="174" y="38">察觉</text><text x="234" y="38">躲藏</text>
+              </g>
+            </svg>
+          </div>
+          <div class="pc">
+            <div class="pk">03 / 交互逻辑</div>
+            <div class="pt">四条动作线</div>
+            <p>WASD 移动、E 调查/开门、F 手电、空格屏息。地面材质决定脚步声，怪物依据呼吸与脚步定位玩家；集齐 5 份文档与 2 件钥匙物才能离开。</p>
+          </div>
+          <div class="pc">
+            <div class="pk">04 / 关键参数与调试</div>
+            <div class="pt">实时合成</div>
+            <div class="kv">
+              <div>嗡鸣 <b>47Hz + 49.5Hz</b> → 130Hz 低通</div>
+              <div>脚步 <b>4 材质 × 3 变体</b></div>
+              <div>心跳 <b>1.15s → 0.32s</b>（随恐惧）</div>
+              <div>声像 <b>HRTF</b> · 呼吸 <b>4.5s → 1.4s</b></div>
+              <div>调试：为低频疲劳与闪白不适加入「减少动效」开关</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary rise d3">
+        <div class="sk"><span>200 字作品总结 / Statement</span><span>The Eighth Page</span></div>
+        <p>《第八页》是一款浏览器端第一人称探索游戏。玩家走进废弃福利院，围绕 1998 年失踪案翻查档案、躲避「它」，逐步拼合真相。作品把调查本身作为叙事手段：线索藏在值班表、观察记录与录音带里，由玩家自行发现。我负责音效设计与测试——用 Web Audio 实时合成四种地面脚步、空间化的怪物方位，以及随恐惧值变化的心跳与呼吸，让声音同时承担氛围、导航与预警。测试中戴耳机的玩家能提前辨别方位，外放用户常错过线索，因此加入「建议戴耳机」与「减少动效」选项。局限是合成音色偏冷、脚步变体听久重复，低频长时间易疲劳，后续可结合实地拾音改进。</p>
+      </div>
     </div>
   </section>
 
